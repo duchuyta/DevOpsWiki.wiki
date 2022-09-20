@@ -1,7 +1,7 @@
 ## I. Package Manager
-### Local yum repository
+### Local YUM repository
 
-- Mount RHEL ISO file
+Mount RHEL ISO file
 
 ```bash
 # Create directory
@@ -24,7 +24,7 @@ sr1            11:1    1 10.7G  0 rom
 $ sudo mount -o loop,ro /dev/sr1 /media/osdvd
 ```
 
-- Set yum repository from RHEL ISO
+Set yum repository from RHEL ISO
 
 ```bash
 $ sudo cp /media/osdvd/media.repo /etc/yum.repos.d/
