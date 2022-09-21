@@ -47,6 +47,7 @@ metadata_expire=-1
 enabled=1
 gpgcheck=0
 cost=500
+baseurl=file:///media/osdvd/AppStream
 
 $ yum repolist
 repo id                                                                 repo name
