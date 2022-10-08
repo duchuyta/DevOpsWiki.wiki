@@ -1,4 +1,4 @@
-## I. Network
+## Network
 
 Add bridge
 
@@ -20,7 +20,51 @@ nmcli con add con-name <Connection Name> ifname <Device> type ethernet ip4 <IP a
 nmcli con add con-name eth1 ifname eth1 type ethernet ip4 90.3.0.60/24 gw4 90.3.0.1
 ```
 
-## II. Disk
+### Set Linux VM as a router with NAT
+
+> Assuming VM1 has public interface eth1 and local interface eth0.
+> VM2 has local interface eth0.
+
+**VM1**
+
+1- Enable forwarding:
+```
+echo 1 > /proc/sys/net/ipv4/ip_forward
+```
+
+2- Set natting the natting rule with:
+```
+iptables -t nat -A POSTROUTING -o eth1 -j MASQUERADE
+```
+
+3- Accept traffic from eth0:
+```
+iptables -A INPUT -i eth0 -j ACCEPT
+```
+
+4- Allow established connections from the public interface:
+```
+iptables -A INPUT -i eth1 -m state --state ESTABLISHED,RELATED -j ACCEPT
+```
+
+5- Allow outgoing connections:
+```
+iptables -A OUTPUT -j ACCEPT
+```
+
+**VM2**
+
+1- Delete default gateway
+```
+route del -net default
+```
+
+2- Add VM1's private IP as default gateway of VM2
+```
+route add default gw <VM1's Private IP> dev eth0
+```
+
+## Disk
 ### Repartition
 
 ```bash
@@ -43,7 +87,14 @@ pvresize -v /dev/vda2
 lvresize -r -l+100%FREE /dev/rhel/root
 ```
 
-## III. Other
+## KVM
+
+1- Import VM from qcow2 
+```
+virt-install --name test-vm --memory 24576 --vcpus sockets=1,cores=2,threads=6 --disk /var/lib/libvirt/images/rhel-8.2-x86_64-kvm-cms1.qcow2,device=disk,bus=virtio,format=qcow2 --os-variant rhel8.2 --virt-type kvm --graphics none --import --network bridge=br-ext --network bridge=br-mgmt
+```
+
+## Other
 
 Set hostname
 
