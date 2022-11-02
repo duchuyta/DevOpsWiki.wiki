@@ -87,6 +87,21 @@ pvresize -v /dev/vda2
 lvresize -r -l+100%FREE /dev/rhel/root
 ```
 
+### Repartition without LVM
+
+```
+sudo apt -y install cloud-guest-utils gdisk
+# OR
+sudo yum -y install cloud-utils-growpart gdisk
+
+sudo growpart /dev/vda 1
+
+# For ext4 file system, use resize2fs
+sudo resize2fs /dev/vda1
+# If your filesystem is XFS, it can be grown while mounted using the xfs_growfs command:
+sudo xfs_growfs /
+```
+
 ## KVM
 
 1- Import VM from qcow2 
