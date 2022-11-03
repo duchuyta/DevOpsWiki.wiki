@@ -168,3 +168,15 @@ COPY --from=build /app/build /usr/share/nginx/html
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
 ```
+
+## Docker compose
+
+1- Installation (https://github.com/docker/compose/releases)
+```bash
+$ mkdir -p ~/.docker/cli-plugins/
+$ curl -SL https://github.com/docker/compose/releases/download/v2.12.2/docker-compose-linux-x86_64 -o ~/.docker/cli-plugins/docker-compose
+
+$ chmod +x ~/.docker/cli-plugins/docker-compose
+$ docker compose version
+```
+
