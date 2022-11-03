@@ -2,6 +2,12 @@
 
 https://docs.docker.com/engine/install/ubuntu/
 
+
+1- Executing the Docker Command Without Sudo
+```bash
+sudo usermod -aG docker ${USER}
+```
+
 ## Docker CLI
 
 1- Search image
