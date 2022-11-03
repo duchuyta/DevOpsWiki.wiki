@@ -30,7 +30,7 @@ $ docker rm -v <container>
 
 ### Setup private registry
 
-```
+```bash
 # Setting Up Authentication
 $ sudo apt install apache2-utils -y
 $ mkdir ~/docker-registry/auth
