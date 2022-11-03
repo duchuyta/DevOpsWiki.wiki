@@ -51,7 +51,7 @@ $ htpasswd -Bc registry.password <username>
 ```bash
 $ vi ~/docker-registry/docker-compose.yml
 
-version: '3'
+version: '3.8'
 
 services:
   registry:
