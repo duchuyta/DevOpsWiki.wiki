@@ -33,8 +33,10 @@ $ docker rm -v <container>
 ```bash
 # Setting Up Authentication
 $ sudo apt install apache2-utils -y
-$ mkdir ~/docker-registry/auth
+
+$ mkdir -p ~/docker-registry/auth
 $ cd ~/docker-registry/auth
+
 $ htpasswd -Bc registry.password <username>
 
 # Docker compose
