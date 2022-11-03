@@ -56,6 +56,7 @@ version: '3.8'
 services:
   registry:
     image: registry:2
+    name: docker-registry
     restart: always
     ports:
     - "5000:5000"
