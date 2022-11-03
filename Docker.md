@@ -4,42 +4,51 @@ https://docs.docker.com/engine/install/ubuntu/
 
 ### Docker CLI
 
+1- Search image
 ```bash
-
-# Search image
 $ docker search --no-trunc <image>
+```
 
-# Remove image
+2- Remove image
+```bash
 $ docker rmi <image>
 $ docker image rm <image>
+```
 
-# List image
+3- List image
+```bash
 $ docker images
+```
 
-# Run a container
-$ docker run -it -d --name <name> <image>:<tag> 
+4- Run a container
+```bash
+$ docker run -it -d --name <name> <image>:<tag>
+``` 
 
-# Remove all exited containers
+5- Remove all exited containers
+```bash
 $ docker ps --filter status=exited -q | xargs docker rm
+```
 
-# Remove a container and its volumes
+6- Remove a container and its volumes
+```bash
 $ docker rm -v <container>
-
-
 ```
 
 ### Setup private registry
 
+1- Setting Up Authentication
 ```bash
-# Setting Up Authentication
 $ sudo apt install apache2-utils -y
 
 $ mkdir -p ~/docker-registry/auth
 $ cd ~/docker-registry/auth
 
 $ htpasswd -Bc registry.password <username>
+```
 
-# Docker compose
+2- Docker compose
+```bash
 $ vi ~/docker-registry/docker-compose.yml
 
 version: '3'
@@ -58,8 +67,10 @@ services:
     volumes:
       - ./auth:/auth
       - ./data:/data 
+```
 
-# Nginx 
+3- Nginx 
+```bash
 server {
     listen 80;
     server_name your_domain_name;
@@ -79,11 +90,16 @@ server {
         proxy_read_timeout                  900;
     }
 }
+```
 
-# Configuring the NGINX File Upload Size
+4- Configuring the NGINX File Upload Size
+```bash
 $ vi /etc/nginx/nginx.conf
 client_max_body_size 8192m;
+```
 
+5- Useful commands
+```bash
 # Login
 $ docker login <domain>
 
