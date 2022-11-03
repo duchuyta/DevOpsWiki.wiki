@@ -124,18 +124,24 @@ $ docker push <domain>/<image>:<tag>
 # Build
 FROM maven:3.8.6-openjdk-11 as build
 
-WORKDIR /app
+WORKDIR /workspace/app
 COPY . ./
 
-RUN mvn clean package -DskipTests
+RUN --mount=type=cache,target=/root/.m2 mvn package -DskipTests
+RUN mkdir -p target/dependency && (cd target/dependency; jar -xf ../*.jar)
 
 # Prod
 FROM openjdk:11
 
-WORKDIR /app
-COPY --from=build /app/target/*.jar spring-boot-app.jar
+VOLUME /app
 
-ENTRYPOINT ["java", "-jar", "/app/spring-boot-app.jar"]
+ARG DEPENDENCY=/workspace/app/target/dependency
+
+COPY --from=build ${DEPENDENCY}/BOOT-INF/lib /app/lib
+COPY --from=build ${DEPENDENCY}/META-INF /app/META-INF
+COPY --from=build ${DEPENDENCY}/BOOT-INF/classes /app
+
+ENTRYPOINT ["java","-cp","app:app/lib/*","pro.antdev.demo.DemoApplication"]
 ```
 
 2- Nodejs
