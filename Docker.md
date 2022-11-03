@@ -102,7 +102,13 @@ client_max_body_size 8192m;
 5- Useful commands
 ```bash
 # Login
-$ docker login <domain>
+$ docker login <domain:port>
+
+# Error response from daemon: Get "https://<ip>:<port>/v2/": http: server gave HTTP response to HTTPS client
+$ vi /etc/docker/daemon.json
+{
+    "insecure-registries":["<ip>:<port>"]
+}
 
 # Rename created image
 $ docker tag <image>:<tag> <domain>/<image>:<tag> 
