@@ -116,3 +116,49 @@ $ docker tag <image>:<tag> <domain>/<image>:<tag>
 # Push
 $ docker push <domain>/<image>:<tag>
 ```
+
+## Dockerfile
+
+1- Spring Boot
+```bash
+# Build
+FROM maven:3.8.6-openjdk-11 as build
+
+WORKDIR /app
+COPY . ./
+
+RUN mvn clean package -DskipTests
+
+# Prod
+FROM openjdk:11
+
+WORKDIR /app
+COPY --from=build /app/target/*.jar spring-boot-app.jar
+
+ENTRYPOINT ["java", "-jar", "/app/spring-boot-app.jar"]
+```
+
+2- Nodejs
+```bash
+# Build
+FROM node:18.12.0-alpine as build
+
+WORKDIR /app
+ENV PATH /app/node_modules/.bin:$PATH
+
+COPY package.json ./
+COPY package-lock.json ./
+
+RUN npm ci --silent
+
+COPY . ./
+RUN npm run build
+
+# Prod
+FROM nginx:stable-alpine
+
+COPY --from=build /app/build /usr/share/nginx/html
+
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
+```
