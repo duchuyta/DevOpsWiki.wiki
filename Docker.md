@@ -2,7 +2,7 @@
 
 https://docs.docker.com/engine/install/ubuntu/
 
-### Docker CLI
+## Docker CLI
 
 1- Search image
 ```bash
@@ -35,7 +35,7 @@ $ docker ps --filter status=exited -q | xargs docker rm
 $ docker rm -v <container>
 ```
 
-### Setup private registry
+## Setup private registry
 
 1- Setting Up Authentication
 ```bash
