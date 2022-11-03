@@ -27,3 +27,42 @@ $ docker rm -v <container>
 
 
 ```
+
+### Setup private registry
+
+```
+# Setting Up Authentication
+$ sudo apt install apache2-utils -y
+$ mkdir ~/docker-registry/auth
+$ cd ~/docker-registry/auth
+$ htpasswd -Bc registry.password <username>
+
+# Docker compose
+$ vi ~/docker-registry/docker-compose.yml
+
+version: '3'
+
+services:
+  registry:
+    image: registry:2
+    restart: always
+    ports:
+    - "5000:5000"
+    environment:
+      REGISTRY_AUTH: htpasswd
+      REGISTRY_AUTH_HTPASSWD_REALM: Registry
+      REGISTRY_AUTH_HTPASSWD_PATH: /auth/registry.password
+      REGISTRY_STORAGE_FILESYSTEM_ROOTDIRECTORY: /data
+    volumes:
+      - ./auth:/auth
+      - ./data:/data
+
+# Login
+$ docker login <domain>
+
+# Rename created image
+docker tag <image>:<tag> <domain>/<image>:<tag> 
+
+# Push
+docker push <domain>/<image>:<tag> 
+```
