@@ -121,7 +121,7 @@ Create user
 
 ```bash
 # Add user
-useradd -m -k /etc/skel -d /home/opuser opuser
+useradd opuser
 
 # Set password
 passwd opuser
