@@ -124,7 +124,7 @@ $ docker push <domain>/<image>:<tag>
 # Build
 FROM maven:3.8.6-openjdk-11 as build
 
-WORKDIR /workspace/app
+WORKDIR /workspace
 COPY . ./
 
 RUN --mount=type=cache,target=/root/.m2 mvn package -DskipTests
@@ -135,7 +135,7 @@ FROM openjdk:11
 
 VOLUME /app
 
-ARG DEPENDENCY=/workspace/app/target/dependency
+ARG DEPENDENCY=/workspace/target/dependency
 
 COPY --from=build ${DEPENDENCY}/BOOT-INF/lib /app/lib
 COPY --from=build ${DEPENDENCY}/META-INF /app/META-INF
