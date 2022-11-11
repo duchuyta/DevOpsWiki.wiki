@@ -52,6 +52,14 @@ iptables -A INPUT -i eth1 -m state --state ESTABLISHED,RELATED -j ACCEPT
 iptables -A OUTPUT -j ACCEPT
 ```
 
+Example
+```bash
+iptables -t nat -A POSTROUTING -o brext -j MASQUERADE
+iptables -A INPUT -i brint -j ACCEPT
+iptables -A INPUT -i brext -m state --state ESTABLISHED,RELATED -j ACCEPT
+iptables -A OUTPUT -j ACCEPT
+```
+
 **VM2**
 
 1- Delete default gateway
