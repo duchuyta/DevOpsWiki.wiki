@@ -42,8 +42,9 @@ Example:
 
 ```bash
 # Docker file
-FROM jenkins/inbound-agent:latest-jdk11
+FROM jenkins/inbound-agent:latest-alpine-jdk11
 
+USER root
 RUN apk add --no-cache \
         ca-certificates \
         openssh \
@@ -51,6 +52,7 @@ RUN apk add --no-cache \
         ansible \
         make \
         py3-dnspython
+USER jenkins
 
 # Build
 docker build -t <image:tag> .
