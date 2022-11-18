@@ -28,7 +28,7 @@ curl http://localhost:4243/version
 
 ### Configure jenkins server
 
-1- Install docker plugin
+1- Install `Docker` plugin
 2- Add cloud node `Manage Jenkins` –> `Manage Nodes and Clouds`
 
 Ex:
