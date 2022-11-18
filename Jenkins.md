@@ -31,6 +31,27 @@ curl http://localhost:4243/version
 1- Install `Docker` plugin
 2- Add cloud node `Manage Jenkins` –> `Manage Nodes and Clouds`
 
-Ex:
-- Docker URI: tcp://10.128.0.3:4243
-- Image: cytopia/ansible:latest (https://hub.docker.com/r/cytopia/ansible)
+Example:
+- Docker URI: tcp://90.0.1.90:4243
+- Image: `jenkins/inbound-agent:latest-jdk11` https://hub.docker.com/r/jenkins/inbound-agent
+- Remote File System Root: /home/jenkins
+- Connect method: Attach Docker container
+    + User: jenkins
+
+3- Extend jenkins/inbound-agent 
+
+```bash
+# Docker file
+FROM jenkins/inbound-agent:latest-jdk11
+
+RUN apk add --no-cache \
+        ca-certificates \
+        openssh \
+        git \
+        ansible \
+        make \
+        py3-dnspython
+
+# Build
+docker build -t <image:tag> .
+```
