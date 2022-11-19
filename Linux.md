@@ -107,10 +107,17 @@ sudo apt -y install cloud-guest-utils gdisk
 # OR
 sudo yum -y install cloud-utils-growpart gdisk
 
-sudo growpart /dev/vda 1
+NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINT
+vda    253:0    0  110G  0 disk
+├─vda1 253:1    0    1M  0 part
+├─vda2 253:2    0  100M  0 part /boot/efi
+└─vda3 253:3    0  9.9G  0 part /
+
+sudo growpart /dev/vda 3
 
 # For ext4 file system, use resize2fs
-sudo resize2fs /dev/vda1
+sudo resize2fs /dev/vda3
+
 # If your filesystem is XFS, it can be grown while mounted using the xfs_growfs command:
 sudo xfs_growfs /
 ```
