@@ -126,7 +126,7 @@ virt-customize -a <qcow2 image> --root-password password:<password> --uninstall 
 ```bash
 apt install guestfs-tools
 #or
-yum install libguestfs-tools-c
+yum install libguestfs-tools 
 
 qemu-img info <qcow2 file>
 qemu-img resize <qcow2 file> +200G
