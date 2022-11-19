@@ -20,6 +20,11 @@ nmcli con add con-name <Connection Name> ifname <Device> type ethernet ip4 <IP a
 nmcli con add con-name eth1 ifname eth1 type ethernet ip4 90.3.0.60/24 gw4 90.3.0.1
 ```
 
+Add route
+```
+nmcli connection modify br-ext +ipv4.routes "10.251.0.0/16 10.251.213.1"
+```
+
 ### Set Linux VM as a router with NAT
 
 > Assuming VM1 has public interface eth1 and local interface eth0.
