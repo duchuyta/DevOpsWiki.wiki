@@ -117,8 +117,22 @@ sudo xfs_growfs /
 
 ## KVM
 
-1- Import VM from qcow2 
+1- Customize qcow2
+```bash
+virt-customize -a <qcow2 image> --root-password password:<password> --uninstall cloud-init
 ```
+
+2- Resize qcow2
+```bash
+apt install guestfs-tools
+#or
+yum install libguestfs-tools-c
+
+qemu-img resize /var/lib/libvirt/images/<qcow2 file> +200G
+```
+
+3- Import VM from qcow2 
+```bash
 virt-install --name test-vm --memory 24576 --vcpus sockets=1,cores=2,threads=6 --disk /var/lib/libvirt/images/rhel-8.2-x86_64-kvm-cms1.qcow2,device=disk,bus=virtio,format=qcow2 --os-variant rhel8.2 --virt-type kvm --graphics none --import --network bridge=br-ext --network bridge=br-mgmt
 ```
 
