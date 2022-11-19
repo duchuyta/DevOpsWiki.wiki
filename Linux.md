@@ -128,7 +128,8 @@ apt install guestfs-tools
 #or
 yum install libguestfs-tools-c
 
-qemu-img resize /var/lib/libvirt/images/<qcow2 file> +200G
+qemu-img info <qcow2 file>
+qemu-img resize <qcow2 file> +200G
 ```
 
 3- Import VM from qcow2 
