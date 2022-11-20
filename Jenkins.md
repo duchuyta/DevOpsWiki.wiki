@@ -52,13 +52,9 @@ RUN apk add --no-cache \
         ansible \
         make \
         py3-dnspython \
-        sshpass \
-        python3 \
-        py3-pip
+        sshpass
 
 USER jenkins
-RUN pip install --upgrade pip wheel --user && pip install "setuptools<59" --user && pip install pyinstaller --user
-ENV PATH="${PATH}:/home/jenkins/.local/bin"
 
 # Build
 docker build -t <image:tag> .
