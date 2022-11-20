@@ -42,7 +42,7 @@ Example:
 
 ```bash
 # Docker file
-FROM jenkins/inbound-agent:latest-alpine-jdk11
+FROM jenkins/inbound-agent:latest-alpine-jdk8
 
 USER root
 RUN apk add --no-cache \
@@ -52,8 +52,13 @@ RUN apk add --no-cache \
         ansible \
         make \
         py3-dnspython \
-        sshpass
+        sshpass \
+        python3 \
+        py3-pip
+
 USER jenkins
+RUN pip install --upgrade pip wheel --user && pip install "setuptools<59" --user && pip install pyinstaller --user
+ENV PATH="${PATH}:/home/jenkins/.local/bin"
 
 # Build
 docker build -t <image:tag> .
