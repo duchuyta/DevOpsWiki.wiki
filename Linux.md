@@ -122,6 +122,74 @@ sudo resize2fs /dev/vda3
 sudo xfs_growfs /
 ```
 
+### Extend logical volume
+
+Assuming that there are two physical volumes sda, sdb, we are going to merge them
+
+```bash
+$ lsblk
+NAME                      MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+sda                         8:0    0 279.4G  0 disk
+├─sda1                      8:1    0     1M  0 part
+├─sda2                      8:2    0     2G  0 part /boot
+└─sda3                      8:3    0 277.4G  0 part
+  └─ubuntu--vg-ubuntu--lv 253:0    0 277.4G  0 lvm  /
+sdb                         8:16   0 279.4G  0 disk
+└─sdb1                      8:17   0 279.4G  0 part
+```
+
+1- Create a Physical Volume
+
+```bash
+$ pvcreate /dev/sdb
+  Cannot use /dev/sdb: device is partitioned
+
+# Wipe volume if needed
+$ wipefs --all --backup /dev/sdb
+/dev/sdb: 2 bytes were erased at offset 0x000001fe (dos): 55 aa
+/dev/sdb: calling ioctl to re-read partition table: Success
+
+$ pvcreate /dev/sdb
+  Physical volume "/dev/sdb" successfully created.
+```
+
+2- Identify the Volume Group
+```bash
+$ vgs
+  VG        #PV #LV #SN Attr   VSize    VFree
+  ubuntu-vg   1   1   0 wz--n- <277.36g    0
+```
+
+3- Extend the Volume Group
+```bash
+$ vgextend ubuntu-vg /dev/sdb
+  Volume group "ubuntu-vg" successfully extended
+```
+
+4- Extend the Logical Volume
+```bash
+$ lvs
+  LV        VG        Attr       LSize    Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  ubuntu-lv ubuntu-vg -wi-ao---- <277.36g
+
+$ lvextend -l +100%FREE /dev/ubuntu-vg/ubuntu-lv
+  Size of logical volume ubuntu-vg/ubuntu-lv changed from <277.36 GiB (71004 extents) to 556.72 GiB (142521 extents).
+  Logical volume ubuntu-vg/ubuntu-lv successfully resized.
+```
+
+5- Extend the filesystem
+```bash
+$ xfs_growfs /dev/ubuntu-vg/ubuntu-lv
+xfs_growfs: /dev/ubuntu-vg/ubuntu-lv is not a mounted XFS filesystem
+
+# OR
+$ resize2fs /dev/ubuntu-vg/ubuntu-lv
+resize2fs 1.46.5 (30-Dec-2021)
+Filesystem at /dev/ubuntu-vg/ubuntu-lv is mounted on /; on-line resizing required
+old_desc_blocks = 35, new_desc_blocks = 70
+The filesystem on /dev/ubuntu-vg/ubuntu-lv is now 145941504 (4k) blocks long.
+``
+
 ## KVM
 
 1- Customize qcow2
