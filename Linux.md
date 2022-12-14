@@ -11,6 +11,17 @@ nmcli con modify brext ipv4.method manual
 nmcli con up brext
 ```
 
+Bridge vlan
+```bash
+nmcli connection add type bridge con-name br-storage ifname br-storage 
+nmcli con modify br-storage ipv4.addresses '4.19.10.10/16'
+nmcli con modify br-storage ipv4.method manual
+
+nmcli connection add type vlan con-name ens1f1.102 ifname ens1f1.102 dev ens1f1 id 102 master br-storage slave-type bridge
+
+nmcli con up br-storage
+```
+
 Add connection
 
 ```bash
