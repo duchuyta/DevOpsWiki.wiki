@@ -22,6 +22,11 @@ nmcli connection add type vlan con-name ens1f1.102 ifname ens1f1.102 dev ens1f1 
 nmcli con up br-storage
 ```
 
+VLan without bridge
+```
+nmcli connection add type vlan con-name ens1f1.102 ifname ens1f1.102 dev ens1f1 id 102 ip4 90.0.0.21/24 gw4 90.0.0.1
+```
+
 Add connection
 
 ```bash
