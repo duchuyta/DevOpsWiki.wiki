@@ -41,6 +41,7 @@ Add route
 nmcli connection modify br-ext +ipv4.routes "10.251.0.0/16 10.251.213.1"
 ```
 
+
 ### Set Linux VM as a router with NAT
 
 > Assuming VM1 has public interface eth1 and local interface eth0.
@@ -91,6 +92,19 @@ route del -net default
 2- Add VM1's private IP as default gateway of VM2
 ```
 route add default gw <VM1's Private IP> dev eth0
+```
+
+### iptables
+
+```sh
+# https://serverfault.com/questions/694889/cannot-ping-linux-network-namespace-within-the-same-subnet
+
+sudo iptables -L | grep policy
+Chain INPUT (policy ACCEPT)
+Chain FORWARD (policy DROP)
+Chain OUTPUT (policy ACCEPT)
+
+=> iptables --policy FORWARD ACCEPT
 ```
 
 ## Disk
