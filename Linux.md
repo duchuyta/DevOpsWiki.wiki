@@ -218,7 +218,7 @@ resize2fs 1.46.5 (30-Dec-2021)
 Filesystem at /dev/ubuntu-vg/ubuntu-lv is mounted on /; on-line resizing required
 old_desc_blocks = 35, new_desc_blocks = 70
 The filesystem on /dev/ubuntu-vg/ubuntu-lv is now 145941504 (4k) blocks long.
-``
+```
 
 ## KVM
 
