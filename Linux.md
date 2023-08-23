@@ -262,3 +262,7 @@ echo -e "opuser\tALL=(ALL)\tPASSWD: ALL" > /etc/sudoers.d/sudo_opuser
 # Without asking sudo password
 echo -e "opuser\tALL=(ALL)\tNOPASSWD: ALL" > /etc/sudoers.d/sudo_opuser
 ```
+
+```sh
+rsync -avzh --progress /usr/share/nginx/html/centos7/extras/centos7_extras/ root@10.251.206.253:/var/www/html/repository/centos-extras/
+```
