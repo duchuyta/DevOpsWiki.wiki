@@ -254,10 +254,7 @@ Create user
 
 ```bash
 # Add user
-useradd opuser
-
-# Set password
-passwd opuser
+adduser opuser
 
 # With sudo password
 echo -e "opuser\tALL=(ALL)\tPASSWD: ALL" > /etc/sudoers.d/sudo_opuser
