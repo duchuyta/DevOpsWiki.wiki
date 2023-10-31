@@ -242,6 +242,32 @@ qemu-img resize <qcow2 file> +200G
 virt-install --name test-vm --memory 24576 --vcpus sockets=1,cores=2,threads=6 --disk /var/lib/libvirt/images/rhel-8.2-x86_64-kvm-cms1.qcow2,device=disk,bus=virtio,format=qcow2 --os-variant rhel8.2 --virt-type kvm --graphics none --import --network bridge=br-ext --network bridge=br-mgmt
 ```
 
+## Linux set sysctl variables command
+
+1- Show all sysctl variables
+
+```
+sysctl -a
+```
+
+2- Set new values by creating a new file in `/etc/sysctl.d/`
+
+Example: disable IPv6
+```
+cat /etc/sysctl.d/96-IPv6-disable.conf
+net.ipv6.conf.all.disable_ipv6=1
+net.ipv6.conf.default.disable_ipv6=1
+```
+
+3- Apply change
+
+```
+sysctl -p
+# OR
+sysctl -p /etc/sysctl.d/96-IPv6-disable.conf
+```
+
+
 ## Other
 
 Set hostname
