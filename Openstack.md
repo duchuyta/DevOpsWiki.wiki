@@ -1,6 +1,7 @@
 ## Network
 
-- Check VF
+#### - Check VF (compute)
+
 ```
 $ cat /sys/class/net/ens2f0/device/sriov_numvfs
 1
@@ -10,7 +11,7 @@ $ ip -d link show | grep -B 2 --no-group-separator vf
     vf 0     link/ether 52:0f:f3:25:82:5e brd ff:ff:ff:ff:ff:ff, spoof checking on, link-state auto, trust off, query_rss off
 ```
 
-- SRIOV mapping
+#### - SRIOV mapping (compute)
 
 ```
 $ cat /etc/kolla/neutron-sriov-agent/sriov_agent.ini
@@ -26,10 +27,10 @@ supported_pci_vendor_devs = 8086:1515,8086:10ed
 agent_required = True
 ```
 
-- Linux bridge mapping
+#### - Linux bridge mapping (compute)
 
 ```
-cat /etc/kolla/neutron-linuxbridge-agent/ml2_conf.ini
+$ cat /etc/kolla/neutron-linuxbridge-agent/ml2_conf.ini
 [ml2]
 type_drivers = vlan,flat,local,vxlan
 tenant_network_types = vlan,flat,local,vxlan
