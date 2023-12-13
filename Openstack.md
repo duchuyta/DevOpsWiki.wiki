@@ -58,3 +58,14 @@ physical_interface_mappings = physnet1:eno49
 l2_population = true
 local_ip = 4.19.11.50
 ```
+
+#### - Network namespace
+
+```
+$ ip netns list
+$ ip netns exec <uuid> <command>
+
+Ex:
+$ ip netns exec qdhcp-a35a9970-f494-4d9f-85c2-676688df7c5b ip a
+$ ip netns exec qdhcp-a35a9970-f494-4d9f-85c2-676688df7c5b ssh cirros@192.168.98.9
+```
