@@ -95,3 +95,13 @@ Run `nginx` container
 ```sh
 docker run --name proxy -d -p 8080:80 -v /root/proxy/nginx-default.conf:/etc/nginx/conf.d/default.conf:ro -v /etc/pki/entitlement/6310889522000289750-key.pem:/rhn-key.pem:ro -v  /etc/pki/entitlement/6310889522000289750.pem:/rhn.pem:ro --restart=always --privileged=true docker.io/nginx:stable-alpine
 ```
+
+Check result
+
+```
+http://<IP>:8080/content/dist/rhel8/<Red Hat version>/x86_64/baseos/os
+
+Ex:
+curl http://172.2.0.55:8080/content/dist/rhel/server/7/7.9/x86_64/os/
+
+```
