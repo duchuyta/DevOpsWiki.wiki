@@ -225,6 +225,9 @@ The filesystem on /dev/ubuntu-vg/ubuntu-lv is now 145941504 (4k) blocks long.
 1- Customize qcow2
 ```bash
 virt-customize -a <qcow2 image> --root-password password:<password> --uninstall cloud-init
+
+export LIBGUESTFS_BACKEND=direct
+virt-customize -a cirros-0.3.5-x86_64-disk.img --password cirros:password:gocubsgo
 ```
 
 2- Resize qcow2
