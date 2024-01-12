@@ -54,3 +54,44 @@ repo id                                                                 repo nam
 InstallMediaAppStream                                                   Red Hat Enterprise Linux 8.2.0 AppStream
 InstallMediaBaseOS                                                      Red Hat Enterprise Linux 8.2.0 BaseOS
 ```
+
+# Red Hat YUM repository proxy
+
+### Subscribe Red Hat
+
+```sh
+subscription-manager register
+subscription-manager subscribe
+subscription-manager release --list
+subscription-manager release --set=8.4
+subscription-manager release --show
+```
+
+### Nginx reverse proxy
+Prepare configuration for nginx: `/root/proxy/nginx-default.conf`
+
+```nginx
+server {
+    listen 80 default_server;
+    server_name _;
+    location / {
+        proxy_pass https://cdn.redhat.com;
+        proxy_ssl_certificate_key /rhn-key.pem;
+        proxy_ssl_certificate /rhn.pem;
+    }
+}
+```
+
+### Run `nginx` container
+
+Copy names of certificates:
+
+```sh
+ll /etc/pki/entitlement/
+```
+
+Run `nginx` container
+
+```sh
+docker run --name proxy -d -p 8080:80 -v /root/proxy/nginx-default.conf:/etc/nginx/conf.d/default.conf:ro -v /etc/pki/entitlement/6310889522000289750-key.pem:/rhn-key.pem:ro -v  /etc/pki/entitlement/6310889522000289750.pem:/rhn.pem:ro --restart=always --privileged=true docker.io/nginx:stable-alpine
+```
